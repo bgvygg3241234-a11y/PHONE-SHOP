@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chi tiết sản phẩm</title>
+<style>
+body { font-family: Arial; text-align: center; }
+img { width: 300px; margin-top: 20px; }
+</style>
+</head>
+
+<body>
+
+<h1 id="name"></h1>
+<img id="img">
+<h2 id="price"></h2>
+
+<br>
+<button onclick="goBack()">Quay lại</button>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("name").innerText = params.get("name");
+document.getElementById("price").innerText =
+  Number(params.get("price")).toLocaleString() + " VND";
+document.getElementById("img").src = params.get("img");
+
+function goBack() {
+  window.history.back();
+}
+</script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+document.getElementById("name").innerText = params.get("name");
+document.getElementById("price").innerText = Number(params.get("price")).toLocaleString() + " VND";
+document.getElementById("img").src = params.get("img");
+document.getElementById("desc").innerText = params.get("desc");
+</script>
+</body>
+<h1 id="name"></h1>
+<img id="img">
+<h2 id="price"></h2>
+<p id="desc"></p>
+</html>
